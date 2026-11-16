@@ -11,7 +11,6 @@ class UserModel {
   final int postCount;
   final int commentCount;
   final String? groupId;
-  final List<String> extraSubjectIds;
 
   UserModel({
     required this.userId,
@@ -25,7 +24,6 @@ class UserModel {
     this.postCount=0,
     this.commentCount = 0,
     this.groupId,
-    this.extraSubjectIds = const [],
   });
 
   UserModel copyWith({
@@ -39,21 +37,18 @@ class UserModel {
     String? major,
     int? postCount,
     int? commentCount,
-    List<String>? extraSubjectIds,
   }) {
     return UserModel(
       userId: userId ?? this.userId,
       fullName: fullName ?? this.fullName,
       email: email ?? this.email,
       role: role ?? this.role,
-      // faculty: faculty ?? this.faculty,
       academicYear: academicYear ?? this.academicYear,
       department: department ?? this.department,
       major: major ?? this.major,
       postCount: postCount ?? this.postCount,
       commentCount: commentCount ?? this.commentCount,
       groupId: groupId,
-      extraSubjectIds: extraSubjectIds ?? this.extraSubjectIds,
     );
   }
 
@@ -83,7 +78,6 @@ class UserModel {
         groupId: json['groupId'],
         postCount:json['postCount'] ?? 0,
         commentCount:json['commentCount'] ?? 0,
-        extraSubjectIds: List<String>.from(json['extraSubjectIds'] ?? const []),
     );
   }
 
@@ -100,7 +94,6 @@ class UserModel {
         groupId: data['groupId'],
         postCount: data['postCount'] ?? 0,
         commentCount: data['commentCount'] ?? 0,
-       extraSubjectIds: List<String>.from(data['extraSubjectIds'] ?? const []),
     );
   }
 

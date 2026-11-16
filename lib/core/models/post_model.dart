@@ -2,11 +2,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 class PostModel{
   final String? postId;
-  // final String title;
   final String description;
   final String? userId;
   final String authorName;
-  final String? categoryId;
   final String? categoryName;
   final String? subjectId;
   final String? subjectCode;
@@ -19,11 +17,9 @@ class PostModel{
 
   PostModel({
     this.postId,
-    // required this.title,
     required this.description,
     required this.authorName,
     this.userId,
-    this.categoryId,
     this.categoryName,
     this.subjectId,
     this.subjectCode,
@@ -37,11 +33,9 @@ class PostModel{
 
   PostModel copyWith({
     String? postId,
-    // String? title,
     String? description,
     String? userId,
     String? authorName,
-    String? categoryId,
     String? categoryName,
     String? subjectId,
     String? subjectCode,
@@ -54,11 +48,9 @@ class PostModel{
   }) {
     return PostModel(
       postId: postId ?? this.postId,
-      // title: title ?? this.title,
       description: description ?? this.description,
       userId: userId ?? this.userId,
       authorName: authorName ?? this.authorName,
-      categoryId: categoryId ?? this.categoryId,
       categoryName: categoryName ?? this.categoryName,
       subjectId: subjectId ?? this.subjectId,
       subjectCode: subjectCode ?? this.subjectCode,
@@ -72,7 +64,6 @@ class PostModel{
   }
 
   int get likes => likedBy.length;
-  // bool isLikedBy(String userId) => likedBy.contains(userId);
   bool isLikedBy(String userId) => likedBy.any((item) {
     if(item is Map){
       return item['userId'] == userId;
@@ -103,12 +94,9 @@ class PostModel{
   factory PostModel.fromJson(Map<String, dynamic> json){
     return PostModel(
       postId: json['postId'] as String?,
-      // title: json['title'] ?? '',
       description: json['description'] ?? '',
       userId: json['userId'] ?? '',
       authorName: json['authorName'] ?? '',
-      categoryId: json['categoryId'] as String?,
-      // categoryName: json['categoryName'] as String?,
       categoryName: json['categoryName'] == 'Summary' ? 'General' : json['categoryName'] as String?,
       subjectId: json['subjectId'] as String?,
       subjectCode: json['subjectCode'] as String?,
@@ -133,8 +121,6 @@ class PostModel{
       description: data['description'] ?? '',
       userId: data['userId'] as String?,
       authorName: data['authorName'] ?? '',
-      categoryId: data['categoryId'] as String?,
-      // categoryName: data['categoryName'] as String?,
       categoryName: data['categoryName'] == 'Summary' ? 'General' : data['categoryName'] as String?,
       subjectId: data['subjectId'] as String?,
       subjectCode: data['subjectCode'] as String?,
@@ -151,11 +137,9 @@ class PostModel{
 
   Map<String, dynamic> toJson(){
     return{
-      // 'title': title,
       'description': description,
       if(userId!= null) 'userId': userId,
       'authorName': authorName,
-      if(categoryId != null) 'categoryId': categoryId,
       if(categoryName != null) 'categoryName': categoryName,
       if(subjectId != null) 'subjectId': subjectId,
       if(subjectCode != null) 'subjectCode': subjectCode,

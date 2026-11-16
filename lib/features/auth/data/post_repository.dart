@@ -163,12 +163,10 @@ class PostRepository {
 
   Future<void> updatePost(String postId, {
     required String description,
-    String? categoryId,
     String? categoryName,
   }) async {
     await _firestore.collection('posts').doc(postId).update({
       'description': description.trim(),
-      if (categoryId != null) 'categoryId': categoryId,
       if (categoryName != null) 'categoryName': categoryName,
       'isEdited': true,
       'editedAt': FieldValue.serverTimestamp(),
