@@ -48,7 +48,7 @@ class _AdminLayoutScreenState extends State <AdminLayoutScreen>{
       'subtitle': 'Uni-Connect - Admin ',
     },
     {
-      'title': 'User Management',
+      'title': 'View Students',
       'subtitle': 'Uni-Connect - Admin ',
     },
   ];

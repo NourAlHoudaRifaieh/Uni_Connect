@@ -173,8 +173,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                                     ),
                                     DashboardManageStatCard(
                                       icon: Icons.person_2_outlined,
-                                      title: 'Manage Users',
-                                      subTitle: 'Manage students',
+                                      title: 'View Students',
+                                      subTitle: 'Browse all students',
                                       onTap: (){
                                         Navigator.push(
                                             context,
