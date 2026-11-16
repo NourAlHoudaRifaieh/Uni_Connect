@@ -3,10 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:uni_connect/core/models/group_model.dart';
 import 'package:uni_connect/core/models/subject_model.dart';
 import 'package:uni_connect/core/models/user_model.dart';
-import 'package:uni_connect/core/widgets/custom_elevated_button.dart';
 import 'package:uni_connect/features/auth/data/group_repository.dart';
 import 'package:uni_connect/features/auth/data/subject_repository.dart';
-import 'package:uni_connect/core/utils/year_rules.dart';
 import 'package:uni_connect/features/auth/data/user_repository.dart';
 import 'package:uni_connect/features/feed/presentation/student/subject_details_screen.dart';
 
@@ -22,11 +20,9 @@ class SubjectScreen extends StatelessWidget {
     return userRepository.watchCurrentUser().asyncExpand((user){
       final groupId = user?.groupId;
       return subjectRepository.watchAllSubjects().map((subjects){
-        if(groupId == null || groupId.isEmpty) return subjects;
-        final locked = isLockedYear(user?.academicYear);
-        final extra = locked ? <String>[] : (user?.extraSubjectIds ?? <String>[]);
-        return subjects.where((s) =>
-        s.belongsToGroup(groupId) || extra.contains(s.subjectId)).toList();
+        // no group = no subjects; otherwise only the subjects shared with my group
+        if(groupId == null || groupId.isEmpty) return <SubjectModel>[];
+        return subjects.where((s) => s.belongsToGroup(groupId)).toList();
       });
     });
   }
@@ -65,10 +61,7 @@ class SubjectScreen extends StatelessWidget {
                         : Future.value(null),
                       builder: (context, groupSnapshot){
                         final group = groupSnapshot.data;
-                        // final faculty = group?.faculty ?? '';
-                        // final major = group?.major ?? '';
                         final academicYear = group?.academicYear ?? userModel?.academicYear ?? '';
-                        // final departmentName = group?.department ?? userModel?.department ?? group?.major ?? '';
                         final majorOrDept = (group?.major != null && group!.major!.trim().isNotEmpty)
                             ? group.major!.trim()
                             : (group?.department ?? userModel?.department ?? '');
@@ -221,47 +214,7 @@ class SubjectScreen extends StatelessWidget {
                                             );
                                           },
                                         ),
-
                                         SizedBox(height:20),
-                                        // Container(
-                                        //   width: double.infinity,
-                                        //   padding: const EdgeInsets.all(14),
-                                        //   decoration: BoxDecoration(
-                                        //     color:  Color(0xFFEFF6FF),
-                                        //     borderRadius: BorderRadius.circular(20),
-                                        //     border: Border.all(
-                                        //       color: Color(0xFF2563EB),
-                                        //       width:1,
-                                        //     ),
-                                        //   ),
-                                        //   child: Column(
-                                        //     crossAxisAlignment: CrossAxisAlignment.start,
-                                        //     children: [
-                                        //       Row(
-                                        //         children: [
-                                        //           Icon(Icons.apartment, color: Color(0xFF2563EB),size:20),
-                                        //           SizedBox(width:10),
-                                        //           Text(
-                                        //             'Academic Group',
-                                        //             style: GoogleFonts.inter(
-                                        //               color: Color(0xFF2563EB),
-                                        //               fontWeight: FontWeight.bold,
-                                        //               fontSize: 14,
-                                        //             ),
-                                        //           ),
-                                        //         ],
-                                        //       ),
-                                        //       Text(
-                                        //         '$faculty, $academicYear',
-                                        //         style: GoogleFonts.inter(
-                                        //           color: Color(0xFF2563EB),
-                                        //           fontSize: 13,
-                                        //           fontWeight: FontWeight.w500,
-                                        //         ),
-                                        //       ),
-                                        //     ],
-                                        //   ),
-                                        // ),
                                   ],
                                 ),
                               ),
