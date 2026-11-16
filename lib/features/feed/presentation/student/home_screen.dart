@@ -3,11 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:uni_connect/core/models/post_model.dart';
 import 'package:uni_connect/core/models/user_model.dart';
 import 'package:uni_connect/core/widgets/custom_form_field.dart';
-import 'package:uni_connect/features/auth/data/feed_access.dart';
 import 'package:uni_connect/features/auth/data/group_repository.dart';
 import 'package:uni_connect/features/auth/data/post_repository.dart';
 import 'package:uni_connect/features/auth/data/subject_repository.dart';
-import 'package:uni_connect/core/utils/year_rules.dart';
 import 'package:uni_connect/features/auth/data/user_repository.dart';
 import 'package:uni_connect/features/feed/presentation/student/post_details_screen.dart';
 import 'package:uni_connect/features/feed/presentation/student/profile_screen.dart';
@@ -28,7 +26,6 @@ class _HomeScreenState extends State <HomeScreen>{
   String selectedCategory = 'All';
   final PostRepository _postRepository = PostRepository();
   final UserRepository _userRepository = UserRepository();
-  final GroupRepository _groupRepository = GroupRepository();
 
   List<String> _getCategories(List <PostModel> posts) {
     final categorySet = <String>{'All'};
@@ -40,7 +37,6 @@ class _HomeScreenState extends State <HomeScreen>{
     return categorySet.toList();
   }
 
-  // List <PostModel> get posts => MockData.posts;
   List <PostModel>  _getFilteredPosts(List<PostModel> posts){
     final query = _searchController.text.trim().toLowerCase();
 
@@ -55,26 +51,6 @@ class _HomeScreenState extends State <HomeScreen>{
     }).toList();
   }
 
-  // Stream <List<PostModel>> _postsInMySpecialty(){
-  //   return _userRepository.watchCurrentUser().asyncExpand((user) {
-  //     final groupId = user?.groupId;
-  //     return _postRepository.watchAllPosts().asyncMap((posts) async{
-  //       if(groupId == null || groupId.isEmpty) return posts;
-  //       final locked = isLockedYear(user?.academicYear);
-  //       final extra = locked ? const <String>[] : (user?.extraSubjectIds ?? const <String>[]);
-  //       //subjects that belong to my group own or shared with it
-  //       final subjects = await SubjectRepository().getSubjects();
-  //       final mySubjectIds = subjects
-  //         .where((s) => s.belongsToGroup(groupId))
-  //         .map((s) => s.subjectId)
-  //         .whereType<String>()
-  //         .toSet();
-  //       return posts
-  //           .where((p) => p.groupId == groupId || (p.subjectId != null && (mySubjectIds.contains(p.subjectId) || extra.contains(p.subjectId))))
-  //           .toList();
-  //     });
-  //   });
-  // }
   Stream <List<PostModel>> _postsInMySpecialty(){
     return _userRepository.watchCurrentUser().asyncExpand((user) {
       final groupId = user?.groupId;
@@ -83,9 +59,6 @@ class _HomeScreenState extends State <HomeScreen>{
         // my own posts are shown only on my profile, never in the feed
         final others = posts.where((p) => p.userId != myId).toList();
         if(groupId == null || groupId.isEmpty) return others;
-        final locked = isLockedYear(user?.academicYear);
-        final extra = locked ? const <String>[] : (user?.extraSubjectIds ?? const <String>[]);
-        //subjects that belong to my group own or shared with it
         final subjects = await SubjectRepository().getSubjects();
         final mySubjectIds = subjects
             .where((s) => s.belongsToGroup(groupId))
@@ -93,8 +66,7 @@ class _HomeScreenState extends State <HomeScreen>{
             .whereType<String>()
             .toSet();
         return others
-            .where((p) => p.groupId == groupId || (p.subjectId != null && (mySubjectIds.contains(p.subjectId) || extra.contains(p.subjectId))))
-            .toList();
+            .where((p) => p.groupId == groupId || (p.subjectId != null && mySubjectIds.contains(p.subjectId))).toList();
       });
     });
   }
@@ -264,7 +236,6 @@ class _HomeScreenState extends State <HomeScreen>{
                                       : (currentUser.email != null
                                           ? currentUser.email!.split('@').first
                                           : 'User'));
-                              // final userName = currentUser.displayName ?? currentUser.email?.split('@').first ?? 'User';
                               await _postRepository.toggleLike(
                                   post.postId!,
                                   currentUser.uid,
