@@ -83,7 +83,7 @@ class AuthRepository {
             'academicYear': academicYear,
             'department': department,
             if(effectiveMajor != null && effectiveMajor.isNotEmpty) 'major': effectiveMajor,
-            'memberCount': 0,
+            'membersCount': 0,
             'postCount': 0,
           });
         }

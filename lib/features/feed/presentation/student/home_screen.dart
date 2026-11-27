@@ -55,49 +55,50 @@ class _HomeScreenState extends State <HomeScreen>{
     }).toList();
   }
 
-  // Stream <List<PostModel>> _postsInMySpecialty(){
-  //   return _userRepository.watchCurrentUser().asyncExpand((user) {
-  //     final groupId = user?.groupId;
-  //     return _postRepository.watchAllPosts().asyncMap((posts) async{
-  //       if(groupId == null || groupId.isEmpty) return posts;
-  //       final locked = isLockedYear(user?.academicYear);
-  //       final extra = locked ? const <String>[] : (user?.extraSubjectIds ?? const <String>[]);
-  //       //subjects that belong to my group own or shared with it
-  //       final subjects = await SubjectRepository().getSubjects();
-  //       final mySubjectIds = subjects
-  //         .where((s) => s.belongsToGroup(groupId))
-  //         .map((s) => s.subjectId)
-  //         .whereType<String>()
-  //         .toSet();
-  //       return posts
-  //           .where((p) => p.groupId == groupId || (p.subjectId != null && (mySubjectIds.contains(p.subjectId) || extra.contains(p.subjectId))))
-  //           .toList();
-  //     });
-  //   });
-  // }
   Stream <List<PostModel>> _postsInMySpecialty(){
     return _userRepository.watchCurrentUser().asyncExpand((user) {
       final groupId = user?.groupId;
-      final myId = user?.userId;
       return _postRepository.watchAllPosts().asyncMap((posts) async{
-        // my own posts are shown only on my profile, never in the feed
-        final others = posts.where((p) => p.userId != myId).toList();
-        if(groupId == null || groupId.isEmpty) return others;
+        if(groupId == null || groupId.isEmpty) return posts;
         final locked = isLockedYear(user?.academicYear);
         final extra = locked ? const <String>[] : (user?.extraSubjectIds ?? const <String>[]);
         //subjects that belong to my group own or shared with it
         final subjects = await SubjectRepository().getSubjects();
         final mySubjectIds = subjects
-            .where((s) => s.belongsToGroup(groupId))
-            .map((s) => s.subjectId)
-            .whereType<String>()
-            .toSet();
-        return others
+          .where((s) => s.belongsToGroup(groupId))
+          .map((s) => s.subjectId)
+          .whereType<String>()
+          .toSet();
+        return posts
             .where((p) => p.groupId == groupId || (p.subjectId != null && (mySubjectIds.contains(p.subjectId) || extra.contains(p.subjectId))))
             .toList();
       });
     });
   }
+
+  // Stream <List<PostModel>> _postsInMySpecialty(){
+  //   return _userRepository.watchCurrentUser().asyncExpand((user) {
+  //     final groupId = user?.groupId;
+  //     final myId = user?.userId;
+  //     return _postRepository.watchAllPosts().asyncMap((posts) async{
+  //       // my own posts are shown only on my profile, never in the feed
+  //       final others = posts.where((p) => p.userId != myId).toList();
+  //       if(groupId == null || groupId.isEmpty) return others;
+  //       final locked = isLockedYear(user?.academicYear);
+  //       final extra = locked ? const <String>[] : (user?.extraSubjectIds ?? const <String>[]);
+  //       //subjects that belong to my group own or shared with it
+  //       final subjects = await SubjectRepository().getSubjects();
+  //       final mySubjectIds = subjects
+  //           .where((s) => s.belongsToGroup(groupId))
+  //           .map((s) => s.subjectId)
+  //           .whereType<String>()
+  //           .toSet();
+  //       return others
+  //           .where((p) => p.groupId == groupId || (p.subjectId != null && (mySubjectIds.contains(p.subjectId) || extra.contains(p.subjectId))))
+  //           .toList();
+  //     });
+  //   });
+  // }
 
   @override
   void initState(){

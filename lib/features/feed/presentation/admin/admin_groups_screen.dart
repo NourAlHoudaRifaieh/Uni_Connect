@@ -166,11 +166,15 @@ class _AdminGroupsScreenState extends State<AdminGroupsScreen> {
                                       stream: PostRepository().watchAllPosts(),
                                       builder: (context, postSnap){
                                         final posts = postSnap.data ?? [];
+                                        print('posts count: ${posts.length}, groupIds: ${posts.map((p) => p.groupId).toList()}');
                                         return Column(
                                           children: groups.map((rawGroup){
+                                            final matched = posts.where((p) => p.groupId == rawGroup.groupId).length;
+                                            print('group id: ${rawGroup.groupId}, year: ${rawGroup.academicYear}, matched: $matched');
                                             final group = rawGroup.copyWith(
                                               membersCount: users.where((u) => u.role != 'admin' && u.groupId == rawGroup.groupId).length,
-                                              postCount: posts.where((p) => p.groupId == rawGroup.groupId).length,
+                                              // postCount: posts.where((p) => p.groupId == rawGroup.groupId).length,
+                                              postCount: matched,
                                             );
                                             return Padding(
                                               padding: EdgeInsets.all(10),

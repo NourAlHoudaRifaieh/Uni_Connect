@@ -185,7 +185,8 @@ class GroupCard extends StatelessWidget {
                   children: [
                     Text(
                       // '145',
-                      '${subject?.postCount ?? 0}',
+                      // '${subject?.postCount ?? 0}',
+                      '${group.postCount}',
                       style: GoogleFonts.inter(
                         color: Colors.black87,
                         fontWeight: FontWeight.w600,
