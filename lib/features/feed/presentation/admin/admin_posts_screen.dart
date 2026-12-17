@@ -46,8 +46,8 @@ class _AdminPostsScreenState extends State<AdminPostsScreen> {
   String _myId = '';
   StreamSubscription<List<PostModel>>? _sub;
 
-  // List <PostModel> get posts => _allPosts;
-  List <PostModel> get posts => _allPosts.where((p) => p.userId != _myId).toList();
+  List <PostModel> get posts => _allPosts;
+  // List <PostModel> get posts => _allPosts.where((p) => p.userId != _myId).toList();
   List <PostModel> get _filteredPosts{
     final query = _searchController.text.trim().toLowerCase();
 
