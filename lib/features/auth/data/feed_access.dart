@@ -26,7 +26,7 @@ class FeedAccess {
   //   return user.groupId != null && user.groupId!.isNotEmpty && p.groupId == user.groupId;
   // }
   static bool canSee(PostModel p, UserModel user, Set<String> mySubjectIds) {
-    // own posts are shown only on the profile screen, never in the feed
+    // own posts are shown the feed and on the profile screen
     if (p.userId != null && p.userId == user.userId) return false;
     if (p.subjectId != null && mySubjectIds.contains(p.subjectId)) return true;
     return user.groupId != null && user.groupId!.isNotEmpty && p.groupId == user.groupId;

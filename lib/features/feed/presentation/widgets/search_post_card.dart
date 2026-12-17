@@ -55,21 +55,6 @@ class SearchPostCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Container(
-                  //   padding: const EdgeInsets.symmetric(horizontal:10, vertical:4),
-                  //   decoration: BoxDecoration(
-                  //     color: Color(0xFF1D61FF).withOpacity(0.15),
-                  //     borderRadius: BorderRadius.circular(20),
-                  //   ),
-                  //   child: Text(
-                  //     post.categoryName!,
-                  //     style: GoogleFonts.inter(
-                  //       color: Color(0xFF1D61FF),
-                  //       fontWeight: FontWeight.bold,
-                  //       fontSize:13,
-                  //     ),
-                  //   ),
-                  // ),
                   SizedBox(width:10),
                 ],
                 Text(
@@ -81,13 +66,6 @@ class SearchPostCard extends StatelessWidget {
                 ),
               ],
             ),
-            // SizedBox(height:10),
-            // Text(post.title,
-            //   style: GoogleFonts.inter(
-            //       fontWeight: FontWeight.bold,
-            //       fontSize: 15
-            //   ),
-            // ),
             SizedBox(height:5),
             Text(post.description,
               maxLines: 3,
@@ -108,7 +86,6 @@ class SearchPostCard extends StatelessWidget {
                   ),
                 ),
                 Spacer(),
-                // SizedBox(width:15),
                 Text('${post.likes} likes', style: TextStyle(fontSize:12, color: Colors.grey.shade600)),
                 SizedBox(width:15),
                 Text('${post.comments} comments', style: TextStyle(fontSize:12, color: Colors.grey.shade600)),

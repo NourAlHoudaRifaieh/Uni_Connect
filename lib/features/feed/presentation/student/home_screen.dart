@@ -40,7 +40,6 @@ class _HomeScreenState extends State <HomeScreen>{
     return categorySet.toList();
   }
 
-  // List <PostModel> get posts => MockData.posts;
   List <PostModel>  _getFilteredPosts(List<PostModel> posts){
     final query = _searchController.text.trim().toLowerCase();
 

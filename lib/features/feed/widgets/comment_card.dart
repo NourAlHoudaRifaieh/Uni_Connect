@@ -25,7 +25,6 @@ class CommentCard extends StatelessWidget {
 
     final me = UserRepository.cachedDocId;
     final isMine = reply.userId.isNotEmpty && (reply.userId == me || reply.userId == FirebaseAuth.instance.currentUser?.uid);
-    // final authorName = reply.authorName.isNotEmpty ? reply.authorName : 'Anonymous';
 
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 20),
@@ -63,7 +62,6 @@ class CommentCard extends StatelessWidget {
                     style: GoogleFonts.inter(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      // color: Color(0xFF1D61FF)
                     ),
                   ),
                   if(reply.authorRole == 'admin')
@@ -137,73 +135,8 @@ class CommentCard extends StatelessWidget {
                           );
                         }
                     ),
-                    // PopupMenuButton<String>(
-                    //   style: IconButton.styleFrom(
-                    //     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    //     padding: EdgeInsets.zero,
-                    //     minimumSize: Size.zero,
-                    //   ),
-                    //   color: Colors.white,
-                    //   elevation: 5,
-                    //   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                    //   offset: const Offset(-5, 30),
-                    //   onSelected: (v) {
-                    //     if (v == 'edit') {
-                    //       showDialog(
-                    //           context: context,
-                    //           builder: (context) => EditReplyDialog(
-                    //               reply: reply,
-                    //               onUpdateConfirmed: (newContent) async{
-                    //                 await ReplyRepository().editReply(
-                    //                     postId: reply.postId,
-                    //                     replyId: reply.replyId,
-                    //                     newContent: newContent
-                    //                 );
-                    //               }
-                    //           ),
-                    //       );
-                    //     } else if(v == 'delete'){
-                    //       showDialog(
-                    //           context: context,
-                    //           builder: (context) => DeleteReplyDialog(
-                    //               onDeleteConfirmed: () async{
-                    //                 await ReplyRepository().deleteReply(
-                    //                     postId: reply.postId,
-                    //                     replyId: reply.replyId
-                    //                 );
-                    //               }
-                    //           ),
-                    //       );
-                    //     }
-                    //   },
-                    //   itemBuilder: (context) => [
-                    //     PopupMenuItem<String>(
-                    //       value: 'edit',
-                    //       child: Row(children: [
-                    //         const Icon(Icons.edit_outlined, color: Color(0xFF2563EB), size: 15),
-                    //         const SizedBox(width: 8),
-                    //         Text('Edit', style: GoogleFonts.inter(color: const Color(0xFF2563EB), fontSize: 15, fontWeight: FontWeight.w600)),
-                    //       ]),
-                    //     ),
-                    //     PopupMenuItem<String>(
-                    //       value: 'delete',
-                    //       child: Row(children: [
-                    //         const Icon(Icons.delete_outline, color: Colors.redAccent, size: 15),
-                    //         const SizedBox(width: 8),
-                    //         Text('Delete', style: GoogleFonts.inter(color: Colors.redAccent, fontSize: 15, fontWeight: FontWeight.w600)),
-                    //       ]),
-                    //     ),
-                    //   ],
-                    // ),
                 ],
               ),
-              // Text(
-              //   reply.timeAgo,
-              //   style: GoogleFonts.inter(
-              //     fontSize: 11,
-              //     color: Colors.grey.shade500,
-              //   ),
-              // ),
             ],
           ),
           SizedBox(height: 8),
@@ -211,7 +144,6 @@ class CommentCard extends StatelessWidget {
             reply.content,
             style: GoogleFonts.inter(
               fontSize: 13,
-              // color: Colors.
             ),
           ),
         ],

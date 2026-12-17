@@ -21,7 +21,6 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     Future.delayed(Duration(milliseconds: 2300)).then((_){
-        // context.go('/login');
       _decideWhereToGo();
     });
     super.initState();
@@ -46,7 +45,6 @@ class _SplashScreenState extends State<SplashScreen> {
       }else{
         context.go('/login');
       }
-      // context.go('/home');
     } else {
       context.go('/login');
     }
@@ -75,16 +73,6 @@ class _SplashScreenState extends State<SplashScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // Container(
-              //   width:90,
-              //   height: 90,
-              //   decoration: BoxDecoration(
-              //     color: Colors.white38,
-              //     borderRadius: BorderRadius.circular(20),
-              //   ),
-              //   child: Icon(Icons.school, color: Colors.white, size:40),
-              // ),
-              // SizedBox(height:20),
               Text(
                 'UniConnect',
                 style: TextStyle(

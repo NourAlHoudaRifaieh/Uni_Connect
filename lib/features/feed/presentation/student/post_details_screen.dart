@@ -395,9 +395,9 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
                     StreamBuilder<List<ReplyModel>>(
                         stream: _replyRepository.watchRepliesForPost(post.postId ?? ''),
                         builder: (context, snapshot){
-                          print('Stream connection state: ${snapshot.connectionState}');
-                          print('Stream has error: ${snapshot.error}');
-                          print('Replies count received from stream: ${snapshot.data?.length ?? 0}');
+                          // print('Stream connection state: ${snapshot.connectionState}');
+                          // print('Stream has error: ${snapshot.error}');
+                          // print('Replies count received from stream: ${snapshot.data?.length ?? 0}');
 
                           final replies = snapshot.data ?? [];
                           return Column(

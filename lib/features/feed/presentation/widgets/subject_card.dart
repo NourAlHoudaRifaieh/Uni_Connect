@@ -17,7 +17,6 @@ class SubjectCard extends StatelessWidget {
     this.onDeletePressed,
     this.onTap,
   });
-  // final List<SubjectModel> subjects = MockData.subjects;
 
   @override
   Widget build(BuildContext context){

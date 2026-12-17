@@ -101,32 +101,6 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
         );
       }
     }
-    // try{
-    //   //Only show subjects that belong to the student's own specialy.
-    //   final userModel = await _userRepository.getCurrentUserModel();
-    //   final groupId = userModel?.groupId;
-    //   final allSubjects = await _subjectRepository.getSubjects();
-    //
-    //   final loadedSubjects = (groupId == null || groupId.isEmpty)
-    //     ? allSubjects
-    //     : allSubjects.where((s) {
-    //         final isMainGroup = s.groupId == groupId;
-    //         final isSharedGroup = s.sharedGroupIds != null && s.sharedGroupIds!.contains(groupId);
-    //         return isMainGroup || isSharedGroup;
-    //       }).toList();
-    //
-    //   if(!mounted) return;
-    //   setState(() {
-    //     subjects = loadedSubjects;
-    //     selectedSubject = subjects.isNotEmpty ? subjects.first : null;
-    //   });
-    // }catch(e){
-    //   if (mounted) {
-    //     ScaffoldMessenger.of(context).showSnackBar(
-    //       SnackBar(content: Text('Failed to load subjects: $e')),
-    //     );
-    //   }
-    // }
   }
 
   // Helper to get available majors based on selected Year and Department

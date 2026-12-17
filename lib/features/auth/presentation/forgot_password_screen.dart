@@ -113,9 +113,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       return 'Use your Gmail address';
                     }
                     return null;
-                    // if(!value.contains('@')){
-                    //   return 'Please enter a valid email';
-                    // }
                   },
               ),
               SizedBox(height:24),

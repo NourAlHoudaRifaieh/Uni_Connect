@@ -54,7 +54,6 @@ class GroupCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   group.displayName,
-                  // hasYear ? '${group.groupName} - $displayYear' : group.groupName,
                   style: GoogleFonts.inter(
                     fontWeight: FontWeight.bold,
                     fontSize: 15,
@@ -154,7 +153,6 @@ class GroupCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      // '187',
                       '${group.membersCount}',
                       style: GoogleFonts.inter(
                         color: Colors.black87,
@@ -215,10 +213,7 @@ class GroupCard extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      // 'Y1',
-                      // subject?.academicYear ?? 'N/A',
                       displayYear.isNotEmpty ? displayYear : 'N/A',
-                      // displayYear,
                       style: GoogleFonts.inter(
                         color: Colors.black87,
                         fontWeight: FontWeight.w600,

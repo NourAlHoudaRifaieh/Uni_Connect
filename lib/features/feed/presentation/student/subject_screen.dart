@@ -160,11 +160,10 @@ class SubjectScreen extends StatelessWidget {
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                                   children: [
-                                                    // استخدام Flexible عشان يتكيف النص مع الارتفاع المتاح بدون ما يعمل overflow
                                                     Flexible(
                                                       child: Column(
                                                         crossAxisAlignment: CrossAxisAlignment.start,
-                                                        mainAxisSize: MainAxisSize.min, // عشان ياخد قد حاجته فقط
+                                                        mainAxisSize: MainAxisSize.min,
                                                         children: [
                                                           Container(
                                                             width: 40,
@@ -186,10 +185,10 @@ class SubjectScreen extends StatelessWidget {
                                                           const SizedBox(height: 2),
                                                           Text(
                                                             subject.subjectName ?? '',
-                                                            maxLines: 2, // سطرين كافية جداً لاسم المادة داخل الكارت
+                                                            maxLines: 2,
                                                             overflow: TextOverflow.ellipsis,
                                                             style: GoogleFonts.inter(
-                                                              fontSize: 13, // تصغير الفونت درجة وحدة لحماية إضافية من الزيادة
+                                                              fontSize: 13,
                                                               fontWeight: FontWeight.bold,
                                                             ),
                                                           ),
@@ -197,7 +196,6 @@ class SubjectScreen extends StatelessWidget {
                                                       ),
                                                     ),
                                                     const SizedBox(height: 8),
-                                                    // الـ Row السفلي للـ posts
                                                     Row(
                                                       children: [
                                                         Container(
@@ -223,45 +221,6 @@ class SubjectScreen extends StatelessWidget {
                                         ),
 
                                         SizedBox(height:20),
-                                        // Container(
-                                        //   width: double.infinity,
-                                        //   padding: const EdgeInsets.all(14),
-                                        //   decoration: BoxDecoration(
-                                        //     color:  Color(0xFFEFF6FF),
-                                        //     borderRadius: BorderRadius.circular(20),
-                                        //     border: Border.all(
-                                        //       color: Color(0xFF2563EB),
-                                        //       width:1,
-                                        //     ),
-                                        //   ),
-                                        //   child: Column(
-                                        //     crossAxisAlignment: CrossAxisAlignment.start,
-                                        //     children: [
-                                        //       Row(
-                                        //         children: [
-                                        //           Icon(Icons.apartment, color: Color(0xFF2563EB),size:20),
-                                        //           SizedBox(width:10),
-                                        //           Text(
-                                        //             'Academic Group',
-                                        //             style: GoogleFonts.inter(
-                                        //               color: Color(0xFF2563EB),
-                                        //               fontWeight: FontWeight.bold,
-                                        //               fontSize: 14,
-                                        //             ),
-                                        //           ),
-                                        //         ],
-                                        //       ),
-                                        //       Text(
-                                        //         '$faculty, $academicYear',
-                                        //         style: GoogleFonts.inter(
-                                        //           color: Color(0xFF2563EB),
-                                        //           fontSize: 13,
-                                        //           fontWeight: FontWeight.w500,
-                                        //         ),
-                                        //       ),
-                                        //     ],
-                                        //   ),
-                                        // ),
                                   ],
                                 ),
                               ),

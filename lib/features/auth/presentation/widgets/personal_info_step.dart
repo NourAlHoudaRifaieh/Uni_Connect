@@ -48,7 +48,7 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
             const SizedBox(height: 16),
             CustomFormField(
               label: 'Name',
-              hint: 'Enter your Your name',
+              hint: 'Enter your name',
               color: Colors.white30,
               autovalidateMode: AutovalidateMode.onUserInteraction,
               controller: widget.fullNameController,
@@ -77,23 +77,9 @@ class _PersonalInfoStepState extends State<PersonalInfoStep> {
                 if(!emailRegex.hasMatch(value.trim().toLowerCase())){
                   return 'Use your Gmail address';
                 }
-                // final email = value.toLowerCase();
-                // final isStudent = email.endsWith('@st.ul.edu.lb');
-                // final isAdmin = email.endsWith('@admin.ul.edu.lb');
-                // if(!isStudent && !isAdmin){
-                //   return 'Use your university email';
-                // }
                 return null;
               },
             ),
-            // SizedBox(height:10),
-            // Text(
-            //   'Must end with @st.ul.edu.lb (Students) or @admin.ul.edu.lb (Admins)',
-            //   style: GoogleFonts.inter(
-            //     fontSize: 12,
-            //     color: Colors.grey.shade600,
-            //   ),
-            // ),
             const SizedBox(height:18),
             CustomFormField(
               label:'Password',
