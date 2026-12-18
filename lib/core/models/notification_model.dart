@@ -7,6 +7,7 @@ class NotificationModel {
   final bool isRead;
   final String userId;
   // final String? initials;
+  final String postId;
   final String senderName;
   final String type;
 
@@ -18,6 +19,7 @@ class NotificationModel {
     // this.initials,
     required this.userId,
     this.senderName = '',
+    this.postId = '',
     this.type = 'general',
   });
 
@@ -66,6 +68,7 @@ class NotificationModel {
         userId: data['userId'] ?? '',
         senderName: data['senderName'] ?? '',
         type: data['type'] ?? 'general',
+        postId: data['postId'] ?? '',
         createdAt: data['createdAt'] is Timestamp
           ? (data['createdAt'] as Timestamp).toDate()
           : DateTime.now(),

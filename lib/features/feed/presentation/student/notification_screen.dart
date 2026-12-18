@@ -3,7 +3,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:uni_connect/core/models/notification_model.dart';
 import 'package:uni_connect/core/models/user_model.dart';
 import 'package:uni_connect/features/auth/data/notification_repository.dart';
+import 'package:uni_connect/features/auth/data/post_repository.dart';
 import 'package:uni_connect/features/auth/data/user_repository.dart';
+import 'package:uni_connect/features/feed/presentation/student/post_details_screen.dart';
 
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
@@ -84,9 +86,25 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 trailing: n.isRead
                     ? null
                     : CircleAvatar(radius: 4, backgroundColor: Color(0xFF1D61FF)),
-                onTap: () {
+                onTap: () async {
                   if (!n.isRead) _notifRepo.markAsRead(n.notificationId);
+                  if (n.postId.isEmpty) return;
+                  final post = await PostRepository().watchPostById(n.postId).first;
+                  if (!mounted) return;
+                  if (post == null) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('This post was deleted')),
+                    );
+                    return;
+                  }
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => PostDetailsScreen(post: post)),
+                  );
                 },
+                // onTap: () {
+                //   // if (!n.isRead) _notifRepo.markAsRead(n.notificationId);
+                // },
               );
             },
           );
