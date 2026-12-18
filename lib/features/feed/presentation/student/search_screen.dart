@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:uni_connect/core/models/group_model.dart';
@@ -33,10 +35,6 @@ class SearchScreenState extends State<SearchScreen>{
   final GroupRepository _groupRepository = GroupRepository();
 
   Map<String, GroupModel> _groupsMap = {};
-
-  // Streams are created once, so typing in the search box does not reload the lists
-  late final Stream<List<PostModel>> _postsStream = _postsInMySpecialty();
-  late final Stream<List<UserModel>> _studentsStream = _studentsInMySpecialty();
 
   @override
   void initState(){
@@ -235,8 +233,7 @@ class SearchScreenState extends State<SearchScreen>{
             Expanded(
                 child: _selectedIndex ==0
                 ? StreamBuilder<List<PostModel>>(
-                    // stream: _postsInMySpecialty(),
-                    stream: _postsStream,
+                    stream: _postsInMySpecialty(),
                     builder: (context, snapshot){
                       if( snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData){
                         return Center(
@@ -277,8 +274,7 @@ class SearchScreenState extends State<SearchScreen>{
                     }
                   )
                 : StreamBuilder<List<UserModel>>(
-                    // stream:_studentsInMySpecialty(),
-                    stream: _studentsStream,
+                    stream:_studentsInMySpecialty(),
                     builder: (context, snapshot){
                       if(snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData){
                         return Center(
