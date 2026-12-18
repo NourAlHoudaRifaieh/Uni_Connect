@@ -34,6 +34,10 @@ class SearchScreenState extends State<SearchScreen>{
 
   Map<String, GroupModel> _groupsMap = {};
 
+  // Streams are created once, so typing in the search box does not reload the lists
+  late final Stream<List<PostModel>> _postsStream = _postsInMySpecialty();
+  late final Stream<List<UserModel>> _studentsStream = _studentsInMySpecialty();
+
   @override
   void initState(){
     super.initState();
@@ -121,7 +125,7 @@ class SearchScreenState extends State<SearchScreen>{
         return _postRepository.watchAllPosts().map((posts){
           if(user == null || user.role == 'admin') return posts;
           final mine = FeedAccess.subjectIdsFor(user, subjects);
-          return posts.where((p) => FeedAccess.canSee(p, user, mine)).toList();
+          return posts.where((p) => p.userId == user.userId || FeedAccess.canSee(p, user, mine)).toList();
         });
       });
     });
@@ -231,9 +235,10 @@ class SearchScreenState extends State<SearchScreen>{
             Expanded(
                 child: _selectedIndex ==0
                 ? StreamBuilder<List<PostModel>>(
-                    stream: _postsInMySpecialty(),
+                    // stream: _postsInMySpecialty(),
+                    stream: _postsStream,
                     builder: (context, snapshot){
-                      if( snapshot.connectionState == ConnectionState.waiting){
+                      if( snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData){
                         return Center(
                           child: CircularProgressIndicator(),
                         );
@@ -272,15 +277,10 @@ class SearchScreenState extends State<SearchScreen>{
                     }
                   )
                 : StreamBuilder<List<UserModel>>(
-                    stream:_studentsInMySpecialty(),
+                    // stream:_studentsInMySpecialty(),
+                    stream: _studentsStream,
                     builder: (context, snapshot){
-
-                      // print("Connection State: ${snapshot.connectionState}");
-                      // print("Has Error: ${snapshot.hasError}");
-                      // print("Error details: ${snapshot.error}");
-                      // print("Users Data from Firebase: ${snapshot.data}");
-
-                      if(snapshot.connectionState == ConnectionState.waiting){
+                      if(snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData){
                         return Center(
                           child: CircularProgressIndicator(),
                         );
